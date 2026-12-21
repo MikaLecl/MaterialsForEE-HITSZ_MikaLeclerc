@@ -1,0 +1,18 @@
+[dumpfile] "C:/Users/ASUS/Desktop/Works/Verilog/lab3/flow_light.vcd"
+[size] 1000 380
+[pos] 50 50
+[sst_expanded] 0
+[signals_width] 180
+[savefile] "C:/Users/ASUS/Desktop/Works/Verilog/lab3/report/mode.gtkw"
+[timestart] 1460000
+*-17.5 -1 -1
+@28
+testbench.clk
+testbench.rst
+testbench.freq_ctrl
+testbench.dir_ctrl
+testbench.mode_sel
+@28
+testbench.u_light.cnt_end
+@22
+testbench.led[7:0]

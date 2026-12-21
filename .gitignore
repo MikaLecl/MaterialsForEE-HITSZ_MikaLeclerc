@@ -1,0 +1,14 @@
+# IDE / Editor / Simulation caches
+.dide/
+.run-verilog/
+.vscode/
+__MACOSX/
+.DS_Store
+Thumbs.db
+*.vcd
+*.vvp
+*.bak
+*.log
+~$*.docx
+~$*.pptx
+~$*.xlsx

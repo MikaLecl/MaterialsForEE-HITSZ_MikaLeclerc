@@ -1,0 +1,27 @@
+{
+    "toolChain": "xilinx",
+    "prjName": {
+        "PL": "mux"
+    },
+    "soc": {
+        "core": "none"
+    },
+    "device": "xc7a35tcsg324-1",
+    "arch": {
+        "prjPath": ".",
+        "hardware": {
+            "src": "src",
+            "sim": "sim",
+            "data": "data"
+        }
+    },
+    "library": {
+        "state": "local",
+        "hardware": {
+            "common": [],
+            "custom": []
+        }
+    },
+    "IP_REPO": [],
+    "enableShowLog": true
+}

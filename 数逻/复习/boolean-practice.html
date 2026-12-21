@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>布尔代数 · 公式法练习</title>
+<style>
+:root{font-family:"Microsoft YaHei",system-ui,sans-serif;color:#202842;background:#f2f4fb;line-height:1.6;--accent:#4b43aa;--line:#dce1ef}*{box-sizing:border-box}body{margin:0}main{max-width:1060px;margin:auto;padding:38px 24px}header{border-radius:24px;padding:26px 30px;background:#22204e;color:#fff;margin-bottom:22px}header p{color:#dddafa;margin-bottom:0}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:6px}h2{font-size:1.25rem;margin-bottom:10px}.grid{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(240px,1fr);gap:20px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;min-width:0}aside summary{cursor:pointer;font-weight:700}aside dl{margin-bottom:0}dt{font-weight:700;margin-top:14px}dd{margin:0}.formula{font-family:Consolas,"Courier New",monospace;overflow-wrap:anywhere}.board{background:#eeedff;border-radius:12px;padding:15px;color:#27206b;font-size:clamp(1.15rem,3vw,1.7rem);font-weight:700;margin:12px 0 10px}.toolbar,.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}button,select{font:inherit;border:1px solid #bfc6dc;border-radius:10px;background:white;color:inherit;padding:8px 12px}button{cursor:pointer}button:hover:not(:disabled){border-color:var(--accent);background:#f2efff}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #786be1;outline-offset:3px}button:disabled{cursor:default;opacity:.65}.primary{background:var(--accent);color:white;border-color:var(--accent)}.primary:hover:not(:disabled){background:#352c87}.options{display:grid;gap:8px;margin:12px 0}.options button{text-align:left;font-size:1.08rem}.meta,.muted{color:#505875;font-size:.91rem}.meta{margin:14px 0 0}.notice{min-height:1.6em;margin:10px 0;color:#27206b}.wrong{color:#9c2f42}.good{color:#14634b}li{margin-bottom:7px}.steps{padding-left:23px}.steps small{display:block;color:#505875}hr{border:0;border-top:1px solid var(--line);margin:20px 0}[hidden]{display:none!important}@media(max-width:720px){main{padding:16px 12px}.grid{grid-template-columns:1fr}.card,header{padding:19px}}
+</style></head><body><main>
+<header><h1>布尔代数 · 公式法练习</h1><p>每一步挑出与当前式等价的变形，再对照公式看它为什么成立。</p></header>
+<div class="grid"><section class="card" aria-labelledby="practice"><h2 id="practice">开始练习</h2>
+<div class="toolbar"><label for="mode">题组</label><select id="mode"><option>全部题目</option><option>基础公式</option><option>进阶公式</option><option>综合化简</option><option>错题回练</option></select><button id="shuffle">打乱本组</button></div>
+<p class="meta" id="stats"></p><div id="empty" class="notice" hidden>当前没有错题。在练习中选错一步后，题目会自动加入这里。</div>
+<div id="work"><p class="meta" id="position"></p><div id="expression" class="formula board"></div><p id="instruction"></p><div id="choices" class="options"></div>
+<p id="feedback" class="notice" role="status" aria-live="polite"></p>
+<div class="actions"><button id="hint">提示</button><button id="answer">查看解析</button><button id="next" class="primary">下一题</button></div>
+<ol id="steps" class="steps" hidden></ol></div></section>
+<aside class="card"><details><summary>公式速查</summary><dl>
+<dt>吸收律 · T9</dt><dd class="formula">X + XY = X<br>X(X + Y) = X</dd>
+<dt>合并律 · T10</dt><dd class="formula">XY + XY′ = X<br>(X + Y)(X + Y′) = X</dd>
+<dt>消除律 · T11</dt><dd class="formula">X + X′Y = X + Y</dd>
+<dt>蕴含律 · T12</dt><dd class="formula">XY + X′Z + YZ = XY + X′Z</dd>
+<dt>分配律 · T8</dt><dd class="formula">XY + XZ = X(Y + Z)<br>(X + Y)(X + Z) = X + YZ</dd>
+<dt>德摩根定律 · T15</dt><dd class="formula">(X + Y)′ = X′Y′<br>(XY)′ = X′ + Y′</dd>
+<dt>互补与幂等</dt><dd class="formula">X + X′ = 1，XX′ = 0<br>X + X = X，XX = X</dd>
+</dl></details><hr><p class="muted">＋表示或，相邻字母表示与，′ 表示对前面的变量或整个括号取反。先算非，再算与，最后算或。</p><p class="muted">公式编号对应《03-1 布尔代数》讲义第 32–37、42 页。</p></aside></div></main>
+<script>
+"use strict";
+const templates = [
+["基础公式","A+AB",[["A","A+B","AB","吸收律 T9","找一找哪个乘积项已经含有单独出现的 A。"]]],
+["基础公式","A(A+B)",[["A","AB","A+B","吸收律 T9D","括号外的 A 在括号里也出现了。"]]],
+["基础公式","AB+AB′",[["A","B","1","合并律 T10","提出公共因子 A，再看 B 与 B′ 的和。"]]],
+["基础公式","(A+B)(A+B′)",[["A","B","0","合并律 T10D","两个和项的公共部分是 A，剩下的部分互补。"]]],
+["基础公式","A+A′B",[["A+B","A","B","消除律 T11","把 A+A′B 改写为 (A+A′)(A+B)，看哪个因子等于 1。"]]],
+["进阶公式","AB+A′C+BC",[["AB+A′C","AB+BC","A′C+BC","蕴含律 T12","前两项中的 A 和 A′ 互补。想想取 A=0 或 1 时，BC 分别被哪一项覆盖。"]]],
+["进阶公式","(A+B)(A+C)",[["A+BC","A+B+C","AB+AC","第二分配律 T8D","找两个括号中的公共项 A，剩下的 B、C 相乘。"]]],
+["进阶公式","(A+B′)′",[["A′B","A′+B","A′B′","德摩根定律 T15","外层取反使或变成与，B′ 再取反得到 B。"]]],
+["综合化简","AB+AB′+A′C",[["A+A′C","B+A′C","A+C′","合并律 T10","先找含同一个因子、另一个因子互补的两项。"],["A+C","A","AC","消除律 T11","对照 A+A′B 的结构，把其中的 B 换成 C。"]]],
+["综合化简","(A+B)′+A′B",[["A′B′+A′B","A′+B′+A′B","AB′+A′B","德摩根定律 T15","先处理第一个括号外的取反。"],["A′","A","B","合并律 T10","提出公共因子 A′。"]]],
+["综合化简","AB+A′C+BC+C",[["AB+A′C+C","A′C+C","AB+A′C","吸收律 T9","单独的 C 可以吸收含 C 的乘积项 BC。"],["AB+C","AB","A+C","吸收律 T9","C 还能吸收哪个乘积项？"]]],
+["综合化简","(A+B)(A+B′)(A′+C)",[["A(A′+C)","B(A′+C)","A+A′+C","合并律 T10D","先看头两个括号，它们有公共项 A，另两项互补。"],["AC","A+C","0","分配律与互补律","展开 A(A′+C)，再处理 AA′。"]]],
+["综合化简","(A+B)(A+C)+BC′",[["A+BC+BC′","A+B+C+BC′","AB+AC+BC′","第二分配律 T8D","先找两个括号中的公共项。"],["A+B","A+C","A","合并律 T10","观察后两项中的 C 和 C′。"]]],
+["综合化简","(AB)′+AB′",[["A′+B′+AB′","A′B′+AB′","A+B+AB′","德摩根定律 T15","乘积整体取反时，外层运算会变成或。"],["A′+B′","A′","B′","吸收律 T9","B′ 已经出现，含 B′ 的 AB′ 被吸收。"]]]
+];
+const bank = templates.flatMap(([group, expression, steps], index) =>
+  ["ABC","BCA"].map((letters, variant) => {
+    const rename = value => value.replace(/[ABC]/g, letter => letters["ABC".indexOf(letter)]);
+    return {id: index * 2 + variant, group, expression: rename(expression),
+      steps: steps.map(([correct, wrong1, wrong2, rule, hint]) =>
+        [rename(correct), rename(wrong1), rename(wrong2), rule, rename(hint)])};
+  }));
+const el = id => document.getElementById(id);
+const storageKey = "boolean-formula-practice-v1";
+let record = {solved: [], mistakes: []};
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (saved && Array.isArray(saved.solved) && Array.isArray(saved.mistakes)) record = saved;
+} catch {}
+const save = () => { try { localStorage.setItem(storageKey, JSON.stringify(record)); } catch {} };
+const shuffled = values => {
+  const result = [...values];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+};
+const modes = el("mode");
+let queue = [], index = 0, question, step, incorrect, finished;
+function stats() {
+  el("stats").textContent = `已独立完成 ${record.solved.length} / ${bank.length} 题 · 待回练 ${record.mistakes.length} 题`;
+}
+function feedback(message, style = "") {
+  const node = el("feedback");
+  node.className = "notice " + style;
+  node.textContent = message;
+}
+function showSolution() {
+  const list = el("steps");
+  list.replaceChildren();
+  question.steps.forEach(([correct,,,rule,hint]) => {
+    const item = document.createElement("li");
+    const equation = document.createElement("span");
+    equation.className = "formula";
+    equation.textContent = "= " + correct;
+    const note = document.createElement("small");
+    note.textContent = rule + " · " + hint;
+    item.append(equation, note);
+    list.append(item);
+  });
+  list.hidden = false;
+}
+function renderStep() {
+  el("position").textContent = `第 ${index + 1} / ${queue.length} 题 · ${question.group} · 第 ${step + 1} / ${question.steps.length} 步`;
+  el("instruction").textContent = "哪一个式子可以作为当前式的下一步？";
+  el("expression").textContent = step === 0 ? question.expression : question.steps[step - 1][0];
+  const [correct, wrong1, wrong2, rule] = question.steps[step];
+  const choices = el("choices");
+  choices.replaceChildren();
+  for (const option of shuffled([correct, wrong1, wrong2])) {
+    const button = document.createElement("button");
+    button.className = "formula";
+    button.textContent = option;
+    button.addEventListener("click", () => {
+      if (option !== correct) {
+        incorrect = true;
+        if (!record.mistakes.includes(question.id)) record.mistakes.push(question.id);
+        save();
+        stats();
+        feedback("这一步与当前式不等价。可以再试一次，或先看提示。", "wrong");
+        button.disabled = true;
+        return;
+      }
+      step++;
+      if (step < question.steps.length) {
+        renderStep();
+        feedback("正确，刚才用到了" + rule + "。继续化简。", "good");
+        choices.firstElementChild.focus();
+      } else {
+        if (!incorrect) {
+          if (!record.solved.includes(question.id)) record.solved.push(question.id);
+          record.mistakes = record.mistakes.filter(id => id !== question.id);
+        }
+        save();
+        stats();
+        finish("化简完成。最后一步用到了" + rule + "。", "good");
+      }
+    });
+    choices.append(button);
+  }
+}
+function finish(message, style) {
+  finished = true;
+  el("choices").replaceChildren();
+  el("instruction").textContent = "本题最简结果";
+  el("expression").textContent = question.steps.at(-1)[0];
+  el("position").textContent = `第 ${index + 1} / ${queue.length} 题 · ${question.group}`;
+  el("hint").disabled = true;
+  el("answer").disabled = true;
+  showSolution();
+  feedback(message, style);
+  el("next").focus();
+}
+function present() {
+  stats();
+  question = queue[index];
+  el("empty").hidden = Boolean(question);
+  el("work").hidden = !question;
+  if (!question) return;
+  step = 0;
+  incorrect = false;
+  finished = false;
+  el("steps").hidden = true;
+  el("hint").disabled = false;
+  el("answer").disabled = false;
+  feedback("");
+  renderStep();
+}
+function start(random = false) {
+  const group = modes.value;
+  queue = bank.filter(q => group === "全部题目" || q.group === group ||
+    (group === "错题回练" && record.mistakes.includes(q.id)));
+  if (random) queue = shuffled(queue);
+  index = 0;
+  present();
+}
+modes.addEventListener("change", () => start());
+el("shuffle").addEventListener("click", () => start(true));
+el("next").addEventListener("click", () => {
+  if (index + 1 < queue.length) {
+    index++;
+    present();
+  } else {
+    start();
+  }
+});
+el("hint").addEventListener("click", () => {
+  if (finished) return;
+  incorrect = true;
+  feedback(question.steps[step][4]);
+});
+el("answer").addEventListener("click", () => finish("参考步骤如下。", ""));
+start();
+</script></body></html>

@@ -1,0 +1,33 @@
+[*]
+[*] GTKWave Analyzer v3.3.100 (w)1999-2019 BSI
+[*] Sun Oct 25 15:21:58 2026
+[*]
+[dumpfile] "C:\Users\ASUS\Desktop\Works\Verilog\lab3\light.vcd"
+[dumpfile_mtime] "Sun Oct 25 15:19:32 2026"
+[dumpfile_size] 12344
+[savefile] "C:\Users\ASUS\Desktop\Works\Verilog\lab3\light.gtkw"
+[timestart] 0
+[size] 1400 800
+[pos] 297 84
+*-18.862555 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] testbench.
+[treeopen] testbench.u_light.
+[treeopen] testbench.u_light.u_counter.
+[sst_width] 197
+[signals_width] 102
+[sst_expanded] 1
+[sst_vpaned_height] 223
+@28
+testbench.clk
+testbench.rst
+testbench.freq_ctrl
+testbench.dir_ctrl
+testbench.mode_sel
+@24
+testbench.u_light.u_counter.cnt[24:0]
+@28
+testbench.u_light.cnt_end
+@22
+testbench.led[7:0]
+[pattern_trace] 1
+[pattern_trace] 0

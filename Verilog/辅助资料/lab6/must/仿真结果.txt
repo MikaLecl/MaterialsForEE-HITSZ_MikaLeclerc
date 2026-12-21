@@ -1,0 +1,16 @@
+Uart baud rate =        9600, freq divider =       10416
+Test case: 0 success, Received expected data = 0x55
+Test case: 1 success, Received expected data = 0xa3
+Test case: 2 success, Received expected data = 0x0f
+Test case: 3 success, Received expected data = 0xf0
+Test case: 4 success, Received expected data = 0x33
+Test case: 5 success, Received expected data = 0xcc
+Test case: 6 success, Received expected data = 0xff
+Test case: 7 success, Received expected data = 0x00
+Test case: 8 success, Received expected data = 0x5a
+Test case: 9 success, Received expected data = 0xa5
+All test cases passed.
+uart_recv_tb.v:74: $finish called at 10416405000 (1ps)
+
+PASS: top UART, display and control tests
+C:\Users\ASUS\Documents\Codex\2026-10-12\j\tmp\lab6\required\testbench.v:164: $finish called at 377405000 (1ps)

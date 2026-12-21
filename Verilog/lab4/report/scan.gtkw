@@ -1,0 +1,26 @@
+[dumpfile] "C:/Users/ASUS/Desktop/Works/Verilog/lab4/report/lab4.vcd"
+[timestart] 0
+[size] 1100 380
+[pos] 80 80
+*-18.0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 1
+[signals_width] 200
+[sst_expanded] 0
+@28
+testbench.clk
+@28
+testbench.rst
+@22
+testbench.u_lab4_top.display[31:0]
+@22
+testbench.u_lab4_top.scan_sel[2:0]
+@22
+testbench.u_lab4_top.digit[3:0]
+@22
+testbench.led_en[7:0]
+@22
+testbench.led_cx[7:0]
+@22
+testbench.led_cx1[7:0]
+[pattern_trace] 1
+[pattern_trace] 0

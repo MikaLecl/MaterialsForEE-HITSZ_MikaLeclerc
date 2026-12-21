@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公式法化简填空练习 · 数字逻辑</title>
+<style>
+:root{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#18334b;background:#f1f6fa;--blue:#155779;--line:#cddde8;--dim:#4b6578;--math:Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;line-height:1.6}
+.wrap{width:min(1080px,calc(100% - 44px));margin:auto}
+header{background:#132f47;color:white;border-bottom:5px solid #60bdab;padding:36px 0}
+.hero{display:grid;grid-template-columns:1fr 285px;gap:24px;align-items:center}
+.subject{color:#b0deeb;margin:0 0 4px}
+h1{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.2;margin:0 0 8px}
+header p{margin:0;color:#e0ecf3}
+.meter{border:1px solid #64889e;background:#20435c;border-radius:12px;padding:13px 17px}
+.meter p{display:flex;justify-content:space-between;gap:5px}
+progress{width:100%;height:11px;accent-color:#74d6c2}
+.meter small{color:#e0ecf3}
+main{display:grid;grid-template-columns:minmax(0,1fr) 255px;gap:22px;padding:23px 0 35px;align-items:start}
+button,input{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);border-radius:8px;min-height:40px;padding:6px 12px;background:white;color:var(--blue);font-weight:600}
+button:hover{background:#e7f3fa}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #2783b5;outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 17px}
+nav button[aria-pressed="true"],.primary{color:white;background:var(--blue);border-color:var(--blue)}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.heading button{flex-shrink:0}
+h2{font-size:1.32rem;line-height:1.3;margin:0 0 3px}
+.heading p{font-size:.93rem;color:var(--dim);margin:0}
+article,.box{border:1px solid var(--line);border-radius:13px;background:white;padding:14px 16px;margin-bottom:11px}
+article h3{font-size:.91rem;margin:0;color:var(--blue)}
+.formula{font:600 clamp(1.03rem,2vw,1.24rem)/1.6 var(--math);margin:4px 0 9px;overflow-wrap:anywhere}
+form{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
+input{font-family:var(--math);width:100%;min-height:40px;border:1px solid #9fb9ca;border-radius:8px;padding:6px 9px}
+input[aria-invalid="true"]{border-color:#992734}
+.feedback{margin:6px 0 0;font-size:.92rem;overflow-wrap:anywhere}
+.feedback:empty{display:none}
+.correct{color:#08704f}.equivalent{color:#895018}.wrong,.invalid{color:#982938}
+.details{display:flex;align-items:start;flex-wrap:wrap;gap:8px 16px;margin-top:8px}
+details{max-width:100%;font-size:.91rem}
+details[open]{width:100%;background:#edf6fa;padding:7px 10px;border-left:3px solid #6ca8b6;border-radius:0 8px 8px 0}
+summary{color:var(--blue);cursor:pointer}
+details p,details ol{margin:5px 0 0}
+details ol{padding-inline-start:22px;overflow-wrap:anywhere}
+code{font-family:var(--math);font-size:1em}
+aside{position:sticky;top:15px}
+.box h2{font-size:1rem;margin-bottom:7px}
+.box p,.box dl{color:var(--dim);font-size:.91rem;margin:0}
+.box p+p{margin-top:6px}
+.box dd{margin:0 0 7px;font-family:var(--math);font-weight:600;color:#1c4862}
+#group-feedback{color:var(--dim);font-size:.92rem;min-height:1.5em;margin:0 0 8px}
+footer p{font-size:.88rem;color:var(--dim);margin:0;border-top:1px solid var(--line);padding:12px 0 24px}
+[hidden]{display:none!important}
+@media(max-width:800px){main{grid-template-columns:1fr;gap:10px}aside{position:static;grid-row:1;display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+@media(max-width:550px){.wrap{width:calc(100% - 24px)}.hero{grid-template-columns:1fr;gap:12px}header{padding:22px 0}aside{display:block}aside .rules{display:none}main{padding-top:12px}nav button{flex:1;padding-inline:6px}article{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <div><p class="subject">数字逻辑 · 往年题型练习</p><h1>公式法化简填空</h1><p>把布尔表达式化成最简与或式。卡住时先看提示，再对照推导。</p></div>
+    <div class="meter"><p><strong>练习进度</strong><span id="count"></span></p><progress id="progress" value="0" aria-label="已答对题数"></progress><small id="storage-note">进度保存在当前浏览器</small></div>
+  </div>
+</header>
+<main class="wrap">
+  <div>
+    <nav id="tabs" aria-label="练习分组"></nav>
+    <div class="heading"><div><h2 id="group-title"></h2><p id="group-description"></p></div><button type="button" id="check-all" class="primary">检查本组</button></div>
+    <p id="group-feedback" aria-live="polite"></p>
+    <section id="problems" aria-labelledby="group-title"></section>
+    <div class="heading">
+      <p id="bottom-feedback" aria-live="polite"></p>
+      <button type="button" id="check-bottom" class="primary">检查本组</button>
+    </div>
+  </div>
+  <aside aria-label="填写与公式参考">
+    <section class="box"><h2>填写格式</h2><p><code>+</code> 表示或，相邻字母表示与，撇号 <code>'</code> 表示取反。</p><p>例如 <code>A'B+C</code>。可交换项的顺序。按 Enter 检查当前题。</p></section>
+    <section class="box rules"><h2>常用公式</h2><dl>
+      <dt>合并</dt><dd>AB + AB' = A</dd>
+      <dt>吸收</dt><dd>A + AB = A</dd>
+      <dt>互补展开</dt><dd>A + A'B = A + B</dd>
+      <dt>德摩根</dt><dd>(AB)' = A'+B'</dd><dd>(A+B)' = A'B'</dd>
+      <dt>消去共识项</dt><dd>AB + A'C + BC = AB + A'C</dd>
+    </dl></section>
+  </aside>
+</main>
+<footer class="wrap"><p>共 60 道试卷难度填空。题型和推导长度参照 2024、2025 秋数字逻辑期末回忆版的代数化简题。</p></footer>
+<noscript><p class="wrap">请在启用 JavaScript 的浏览器中打开此文件，以显示题目和检查答案。</p></noscript>
+<template id="problem-template">
+  <article>
+    <h3></h3><p class="formula"></p>
+    <form autocomplete="off"><label>F =</label><input maxlength="200" spellcheck="false" placeholder="填写最简与或式"><button type="submit">检查</button></form>
+    <p class="feedback" aria-live="polite"></p>
+    <div class="details">
+      <details><summary>看提示</summary><p class="hint"></p></details>
+      <details><summary>看推导</summary><p>参考填空 <code class="key"></code></p><ol></ol></details>
+    </div>
+  </article>
+</template>
+<script>
+const groups = [
+  {title:"试卷练习一", start:0, end:15, description:"第 1–15 题 · 建议先在纸上写出推导。"}
+];
+const questions = [
+  ["AB'+A'BD+BCD+AD","AB'+BD","先把含 AD 的两项合并，再找共识项。",
+    ["A'BD+AD = D(A'B+A) = D(A+B) = AD+BD","原式 = AB'+AD+BD（BD 吸收 BCD）","= AB'+BD（AD 是共识项）"]],
+  ["(AB'+A'B)'+A'BC","AB+A'B'+A'C","先把反演项写成与或式，再把只差一位的条件合并。",
+    ["(AB'+A'B)' = (A'+B)(A+B') = AB+A'B'","原式 = AB+A'(B'+BC) = AB+A'(B'+C)","= AB+A'B'+A'C"]],
+  ["(A+B')(A'+C)+A'B'C","AC+A'B'","乘开后有共识项。先让较短的积项吸收最长项。",
+    ["原式 = AC+A'B'+B'C+A'B'C（AA'=0）","= AC+A'B'+B'C（A'B' 吸收 A'B'C）","= AC+A'B'（消去共识项 B'C）"]],
+  ["A'BC+AB'C+ABC+ABC'D","AC+BC+ABD","中间的 ABC 可以分别和另外三项配对。",
+    ["原式 = (A'BC+ABC)+(AB'C+ABC)+(ABC+ABC'D)（复制 ABC）","= BC+AC+AB(C+C'D)","= BC+AC+ABC+ABD = AC+BC+ABD"]],
+  ["AB+A'C+BC","AB+A'C","给 BC 乘上 A+A'，看拆开的两项能被谁吸收。",
+    ["BC = BC(A+A') = ABC+A'BC","AB+A'C+BC = AB+A'C+ABC+A'BC","= AB+A'C（分别吸收 ABC 与 A'BC）"]],
+  ["XY'+YZ+ZUV+X'Z","XY'+Z","把 X'Z 拆成 X'YZ+X'Y'Z，利用 YZ 吸收其中一项。",
+    ["原式 = XY'+YZ+ZUV+X'Y'Z（YZ 吸收 X'YZ）","= Y'(X+X'Z)+YZ+ZUV","= XY'+Y'Z+YZ+ZUV（X+X'Z=X+Z）","= XY'+Z（Y'Z+YZ=Z，再用 Z 吸收 ZUV）"]],
+  ["ABC'+ABC+AB'D","AB+AD","前两项先合并，再把 A 提出来。",
+    ["ABC'+ABC = AB(C'+C) = AB","AB+AB'D = A(B+B'D) = A(B+D)","= AB+AD（展开成与或式）"]],
+  ["(A+B)(A'+C)+BC","AC+A'B","先乘开前两个括号，再检查 BC 是不是共识项。",
+    ["(A+B)(A'+C)+BC = AC+A'B+BC（AA'=0，重复 BC 合并）","BC = ABC+A'BC，分别被 AC 和 A'B 吸收","= AC+A'B"]],
+  ["(AB+AC)'+A'BC","A'+B'C'","括号里先提 A，再用德摩根定律。",
+    ["(AB+AC)' = (A(B+C))' = A'+(B+C)' = A'+B'C'","A'+B'C'+A'BC = A'+B'C'（A' 吸收 A'BC）"]],
+  ["(AB+A'CB+C'B)'+ACB'","B'","把大括号内的 B 提出来，先化简剩下的三项。",
+    ["AB+A'CB+C'B = B(A+A'C+C')","A+A'C+C' = A+C+C' = 1","原式 = B'+ACB' = B'"]],
+  ["AB'+A'C+BC+AC","AB'+C","先找含 C 且只差一个 A 反号的两个积项。",
+    ["A'C+AC = C(A'+A) = C","原式 = AB'+C+BC","= AB'+C（C 吸收 BC）"]],
+  ["AB+AC'+B'C","A+B'C","提 A 得 A(B+C')，再看 B'C 与 B+C' 的关系。",
+    ["令 T=B+C'，则 T'=B'C（德摩根）","原式 = AT+T' = A+T'（互补展开）","= A+B'C"]],
+  ["(A+B+C)(A+B+C')(A'+D)","AD+A'B","前两个括号可以用 (X+C)(X+C')=X。",
+    ["令 X=A+B。前两括号乘积为 (X+C)(X+C')=X+CC'=X","原式 = (A+B)(A'+D) = AD+A'B+BD","BD 是共识项，由 AD 和 A'B 覆盖，所以结果为 AD+A'B"]],
+  ["(A'+BC)'+AB+A'B'C","A+B'C","用德摩根展开第一项，找到能与 AB 合并的一项。",
+    ["(A'+BC)' = A(B'+C') = AB'+AC'","原式 = AB'+AC'+AB+A'B'C = A+A'B'C（合并 AB'+AB，吸收 AC'）","= A+B'C（互补展开）"]],
+  ["ABC+A'BC+BC'D+BCD'+B'C'D","BC+C'D","先将 ABC 和 A'BC 合并，再找 BC'D 的另一组配对。",
+    ["ABC+A'BC = BC，BC 吸收 BCD'","BC'D+B'C'D = (B+B')C'D = C'D","原式 = BC+C'D"]]
+];
+
+const drillPatterns = [
+  ["AB+AB'C+A'BC+ABC'", "AB+AC+BC", "先用最短积项吸收一项，再用互补展开化掉一个变量。",
+    [["AB+AB'C+A'BC","吸收最后一项"],["AB+AC+A'BC","对前两项提公因子后用互补展开"],["AB+AC+BC","再合并后两项"]]],
+  ["(AB+A'B+AC)'+B'C", "B'", "先在反演括号里找一对互补积项，再处理外部反号。",
+    [["(B+AC)'+B'C","合并括号中的前两项"],["B'(A'+C')+B'C","德摩根定律"],["B'","提公因子，括号内出现互补项"]]],
+  ["(A+B+C)(A+B+C')(A'+B)(B+D)", "B", "分两次合并括号，先处理只在末项互补的两个括号。",
+    [["(A+B)(A'+B)(B+D)","先合并前两个括号"],["B(B+D)","再次利用互补项"],["B","吸收"]]],
+  ["A'BC+ABC+AB'C+AB'CD", "AC+BC", "最长的项可以先吸收，再合并只差一个变量反号的积项。",
+    [["A'BC+ABC+AB'C","吸收最后一项"],["BC+AB'C","合并前两项"],["C(B+A)","提公因子并用互补展开"],["AC+BC","展开成与或式"]]],
+  ["(A'B+AC)'", "AC'+A'B'", "先拆外层反号，再展开并消去冗余项。",
+    [["(A+B')(A'+C')","德摩根定律"],["AC'+A'B'+B'C'","展开"],["AC'+A'B'","消去共识项"]]],
+  ["(A+B)'+A'B+AB", "A'+B", "把第一项拆成积项后，检查前两项是否只差一个反号。",
+    [["A'B'+A'B+AB","德摩根定律"],["A'+AB","合并前两项"],["A'+B","互补展开"]]],
+  ["AB+A'C+BCD", "AB+A'C", "把最后一项按另一变量的真、反值展开。",
+    [["AB+A'C+ABCD+A'BCD","使用互补展开"],["AB+A'C","分别吸收两个冗余项"]]],
+  ["A'B+AC+BC'+A'BD", "B+AC", "先吸收最长的那一项，再把含反号的三项重组。",
+    [["A'B+AC+BC'","吸收"],["A'B+AC+ABC'","拆开末项后吸收"],["A'B+A(C+BC')","提公因子"],["A'B+AC+AB","互补展开"],["B+AC","合并互补项"]]],
+  ["AB'C+AB'D+ABC", "AC+AB'D", "把第一、第三项放在一起处理。",
+    [["AC(B'+B)+AB'D","提公因子"],["AC+AB'D","互补律"]]],
+  ["(A+B)(A'+C)(B+C)", "AC+A'B", "先乘开前两个括号，再判断最后一个括号是否改变结果。",
+    [["(AC+A'B+BC)(B+C)","展开前两个括号"],["AC+A'B+BC","三个积项都满足末括号"],["AC+A'B","消去共识项"]]],
+  ["(A'+BC')'+A'C+AB'C", "AB'+C", "拆开最外层反号，找一个变量的正反互补组合。",
+    [["AB'+AC+A'C+AB'C","德摩根定律并展开"],["AB'+C+AB'C","合并中间两项"],["AB'+C","吸收"]]],
+  ["(AB'+AC'+A'B'C')'", "A'B+A'C+BC", "先在反演括号内补一项方便吸收，再做反演。",
+    [["(AB'+AC'+AB'C'+A'B'C')'","利用吸收律补入冗余项"],["(AB'+AC'+B'C')'","合并最后两项"],["(A'+B)(A'+C)(B+C)","德摩根定律"],["A'B+A'C+BC","展开并吸收"]]],
+  ["(A+B)(A+C)(A'+D)", "AD+A'BC", "先化掉前两个括号，再检查展开的共识项。",
+    [["(A+BC)(A'+D)","先化简前两个括号"],["AD+A'BC+BCD","展开"],["AD+A'BC","消去共识项"]]],
+  ["AB'+B'C+C'D+BCD", "AB'+B'C+D", "先合并最后两项。再找哪两个积项的共识项能与新项配对。",
+    [["AB'+B'C+C'D+BD","C'D+BCD = D(C'+BC) = C'D+BD"],["AB'+B'C+C'D+BD+B'D","补入共识项，由 B'C 与 C'D 覆盖"],["AB'+B'C+D","合并 BD+B'D，再吸收 C'D"]]],
+  ["ABCDE+ABCD'E+ABC'E+A'BC+BCE", "ABE+A'BC", "先合并前两项，再与第三项合并。最后检查共识项。",
+    [["ABCE+ABC'E+A'BC+BCE","消去一对互补因子"],["ABE+A'BC+BCE","再合并首两项"],["ABE+A'BC","消去共识项"]]]
+];
+const drillRounds = [
+  { name:"试卷练习二", alphabet:"CADBE", flipped:"", order:[0,3,1,2,8,5,6,4,10,9,7,12,11,13,14] },
+  { name:"试卷练习三", alphabet:"DEACB", flipped:"B", order:[1,2,0,8,3,6,10,5,4,7,12,9,14,11,13] },
+  { name:"试卷练习四", alphabet:"BCEDA", flipped:"AC", order:[3,0,2,1,8,4,7,6,5,12,9,11,10,13,14] }
+];
+function remap(expression, round) {
+  return expression.replace(/[A-E]'?/g, literal => {
+    const variable = literal[0];
+    const sign = (literal.length === 2) !== round.flipped.includes(variable);
+    return round.alphabet[variable.charCodeAt(0)-65] + (sign ? "'" : "");
+  });
+}
+for (const round of drillRounds) {
+  const start = questions.length;
+  for (const index of round.order) {
+    const [expression, answer, hint, steps] = drillPatterns[index];
+    questions.push([
+      remap(expression,round), remap(answer,round), hint,
+      steps.map(([result,reason]) => "= " + remap(result,round) + "（" + remap(reason,round) + "）")
+    ]);
+  }
+  groups.push({
+    title:round.name, start, end:questions.length,
+    description:"第 " + (start+1) + "–" + questions.length + " 题 · 练习合并、反演和消去冗余项。"
+  });
+}
+
+function parse(input) {
+  const source = input.normalize("NFKC").toUpperCase()
+    .replace(/[′’‘\u0304\u0305]/g, "'").replace(/[¬~!]/g, "~")
+    .replace(/[∨|]/g, "+").replace(/[∧×·∙•.&]/g, "*").replace(/\s/g, "");
+  let position = 0;
+  const peek = () => source[position] ?? "";
+  const isValue = ch => /^[A-Z01]$/.test(ch);
+  function atom() {
+    if (peek() === "~") {
+      position++;
+      return ["not", atom()];
+    }
+    let node;
+    if (peek() === "(") {
+      position++;
+      node = sum();
+      if (peek() !== ")") throw new Error("缺少右括号。");
+      position++;
+    } else if (isValue(peek())) {
+      const token = source[position++];
+      node = /^[01]$/.test(token) ? ["const", Number(token)] : ["var", token];
+    } else {
+      throw new Error("这里需要变量、0、1 或括号。");
+    }
+    while (peek() === "'") {
+      node = ["not", node];
+      position++;
+    }
+    return node;
+  }
+  function product() {
+    let node = atom();
+    while (isValue(peek()) || ["(", "~", "*"].includes(peek())) {
+      if (peek() === "*") position++;
+      node = ["and", node, atom()];
+    }
+    return node;
+  }
+  function sum() {
+    let node = product();
+    while (peek() === "+") {
+      position++;
+      node = ["or", node, product()];
+    }
+    return node;
+  }
+  const result = sum();
+  if (position !== source.length) throw new Error("有未识别的符号。取反可写 A' 或 ~A。");
+  return result;
+}
+
+function variables(node) {
+  if (node[0] === "var") return [node[1]];
+  if (node[0] === "const") return [];
+  return node.slice(1).flatMap(variables);
+}
+function evaluate(node, values) {
+  const [op, left, right] = node;
+  if (op === "const") return left;
+  if (op === "var") return values[left];
+  if (op === "not") return 1-evaluate(left, values);
+  if (op === "and") return evaluate(left, values) & evaluate(right, values);
+  return evaluate(left, values) | evaluate(right, values);
+}
+function flatten(node, op) {
+  return node[0] === op ? node.slice(1).flatMap(child => flatten(child, op)) : [node];
+}
+function sopSize(node) {
+  if (node[0] === "const") return [1, 0];
+  const terms = flatten(node, "or");
+  const factors = terms.flatMap(term => flatten(term, "and"));
+  return factors.every(f => f[0] === "var" || (f[0] === "not" && f[1][0] === "var"))
+    ? [terms.length, factors.length] : null;
+}
+const compiled = questions.map(([expression, answer]) => {
+  const tree = parse(expression);
+  return { tree, vars:[...new Set(variables(tree))].sort(), size:sopSize(parse(answer)) };
+});
+function grade(index, input) {
+  if (!input.trim()) return ["empty","请先填写最简式。"];
+  const ref = compiled[index];
+  let tree;
+  try { tree = parse(input); } catch (error) { return ["invalid",error.message]; }
+  const extra = [...new Set(variables(tree))].filter(v => !ref.vars.includes(v));
+  if (extra.length) return ["invalid","题目中没有变量 " + extra.join("、") + "，请检查字母。"];
+  for (let row=0; row < 2**ref.vars.length; row++) {
+    const values = Object.fromEntries(ref.vars.map((name,i) =>
+      [name, (row >> (ref.vars.length-1-i)) & 1]));
+    const expected = evaluate(ref.tree, values);
+    if (evaluate(tree,values) !== expected) {
+      const example = Object.entries(values).map(([name,value]) => name+"="+value).join("，");
+      return ["wrong","两式不等价。" + example + " 时，原式为 " + expected + "，你的式子为 " + (1-expected) + "。"];
+    }
+  }
+  const size = sopSize(tree);
+  if (!size) return ["equivalent","逻辑等价。请进一步写成积项相加的最简与或式。"];
+  if (size[0] > ref.size[0] || (size[0] === ref.size[0] && size[1] > ref.size[1])) {
+    return ["equivalent","逻辑等价，但仍可化简。检查是否有多余项或重复变量。"];
+  }
+  return ["correct","正确。已化为最简与或式。"];
+}
+
+const storeKey = "digital-logic-algebra-practice-v1";
+const byId = id => document.getElementById(id);
+function restore() {
+  try { return JSON.parse(localStorage.getItem(storeKey)) ?? {}; } catch { return {}; }
+}
+const saved = restore();
+let active = saved.groupSet === 2 && Number.isInteger(saved.active) && groups[saved.active] ? saved.active : 0;
+const answers = questions.map(([expression],i) => {
+  const sameQuestion = saved.expressions ? saved.expressions[i] === expression : i >= 4 && i < 15;
+  return sameQuestion && typeof saved.answers?.[i] === "string" ? saved.answers[i].slice(0,200) : "";
+});
+const checked = questions.map((_,i) => saved.checked?.[i] === true && !!answers[i].trim());
+const currentCards = new Map();
+function persist() {
+  try {
+    localStorage.setItem(storeKey,JSON.stringify({
+      groupSet:2, active, answers, checked, expressions:questions.map(([expression]) => expression)
+    }));
+  }
+  catch { byId("storage-note").textContent = "进度在本次打开期间保留"; }
+}
+function syncProgress() {
+  const total = answers.filter((answer,i) => checked[i] && grade(i,answer)[0] === "correct").length;
+  byId("count").textContent = total + " / " + questions.length + " 题正确";
+  byId("progress").max = questions.length;
+  byId("progress").value = total;
+}
+function feedback(index,[kind,message]) {
+  const { input, output } = currentCards.get(index);
+  output.className = "feedback " + kind;
+  output.textContent = message;
+  input.setAttribute("aria-invalid",String(kind === "wrong" || kind === "invalid"));
+}
+function check(index) {
+  const result = grade(index,answers[index]);
+  checked[index] = result[0] !== "empty";
+  feedback(index,result);
+  return result[0];
+}
+function render() {
+  const group = groups[active];
+  for (const [i,button] of [...byId("tabs").children].entries()) {
+    button.setAttribute("aria-pressed",String(i === active));
+  }
+  byId("group-title").textContent = group.title;
+  byId("group-description").textContent = group.description;
+  byId("group-feedback").textContent = "";
+  byId("bottom-feedback").textContent = "";
+  byId("problems").replaceChildren();
+  currentCards.clear();
+  for (let i=group.start; i<group.end; i++) {
+    const [expression, answer, hint, steps] = questions[i];
+    const card = byId("problem-template").content.firstElementChild.cloneNode(true);
+    const input = card.querySelector("input");
+    const output = card.querySelector(".feedback");
+    const title = card.querySelector("h3");
+    title.id = "question-" + i;
+    title.textContent = "第 " + (i+1) + " 题";
+    card.setAttribute("aria-labelledby",title.id);
+    card.querySelector(".formula").textContent = "F = " + expression.replaceAll("+"," + ");
+    card.querySelector(".hint").textContent = hint;
+    card.querySelector(".key").textContent = answer;
+    for (const step of steps) {
+      const li = document.createElement("li");
+      li.textContent = step;
+      card.querySelector("ol").append(li);
+    }
+    input.id = "answer-" + i;
+    output.id = "feedback-" + i;
+    input.setAttribute("aria-label","第 " + (i+1) + " 题最简式");
+    input.setAttribute("aria-describedby",output.id);
+    card.querySelector("label").htmlFor = input.id;
+    input.value = answers[i];
+    currentCards.set(i,{input,output});
+    input.addEventListener("input",() => {
+      answers[i] = input.value;
+      checked[i] = false;
+      feedback(i,["",""]);
+      byId("group-feedback").textContent = "";
+      byId("bottom-feedback").textContent = "";
+      persist();
+      syncProgress();
+    });
+    card.querySelector("form").addEventListener("submit",event => {
+      event.preventDefault();
+      check(i);
+      persist();
+      syncProgress();
+    });
+    byId("problems").append(card);
+    if (checked[i]) feedback(i,grade(i,answers[i]));
+  }
+  syncProgress();
+}
+for (const [index,group] of groups.entries()) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = group.title;
+  button.addEventListener("click",() => {
+    active = index;
+    render();
+    persist();
+  });
+  byId("tabs").append(button);
+}
+function checkGroup(event) {
+  const {start,end} = groups[active];
+  let filled=0, correct=0;
+  for (let i=start; i<end; i++) {
+    if (!answers[i].trim()) continue;
+    filled++;
+    if (check(i) === "correct") correct++;
+  }
+  const feedbackId = event.currentTarget.id === "check-bottom" ? "bottom-feedback" : "group-feedback";
+  const otherId = feedbackId === "group-feedback" ? "bottom-feedback" : "group-feedback";
+  byId(otherId).textContent = "";
+  byId(feedbackId).textContent = filled
+    ? "本组已填 " + filled + " / " + (end-start) + " 题，" + correct + " 题答对。"
+    : "本组还没有填写答案。";
+  persist();
+  syncProgress();
+}
+byId("check-all").addEventListener("click",checkGroup);
+byId("check-bottom").addEventListener("click",checkGroup);
+render();
+persist();
+</script>
+</body>
+</html>
