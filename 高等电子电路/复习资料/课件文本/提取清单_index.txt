@@ -50,3 +50,4 @@
 [50/52] OK  模电_ch9_第27次课 : 48 slides (OLE:128, PIC:13)
 [51/52] OK  模电_ch9_第28次课 : 48 slides (OLE:128, PIC:13)
 [52/52] OK  数电_ch3_门电路 : 165 slides (OLE:147, PIC:204)
+[53/53] OK  数电_ch8 : 38 slides (36 visible, OLE:28, PIC:11)
